@@ -17,7 +17,7 @@ jobs:
       latest_docs_run: ${{ steps.gatherInfo.outputs.latest_docs_run }}
     permissions: read-all # Permissions for the GITHUB_TOKEN
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           # The checkout by default doesn't fetch any history, but for PR
           # we want to check which files have been modified.
@@ -47,10 +47,10 @@ jobs:
         ${{ fromJson(needs.setup.outputs.examplesmatrix) }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
 
@@ -74,7 +74,7 @@ jobs:
           fi
 
       - name: store example as a github artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: example-${{ matrix.example-name }}
           path: docs/src/examples/*  # folders for each example will be merged later
@@ -89,10 +89,10 @@ jobs:
     needs: [setup, generate-example]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
 
@@ -100,7 +100,7 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Download latest main branch built examples
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         if: ${{ github.event_name == 'pull_request' }}
         with:
           path: docs/src/examples
@@ -110,7 +110,7 @@ jobs:
           merge-multiple: true
 
       - name: Overwrite examples with the ones built in this run
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           path: docs/src/examples
           pattern: example-*
@@ -120,7 +120,7 @@ jobs:
         run: nox -e build_website
 
       - name: store documentation as github artifact to be downloaded by users
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: documentation
           path: docs/build/html/*
@@ -138,7 +138,7 @@ jobs:
 
       - name: deploy to gh-pages
         if: github.event_name == 'push'
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GH_DEPLOY_TOKEN }}
           publish_dir: ./gh-pages/
